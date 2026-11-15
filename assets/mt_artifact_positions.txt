@@ -1,0 +1,11 @@
+# rCRS positions excluded from calling, following the blacklist used by the
+# GATK mitochondrial pipeline: 301, 302, 310 and 316 lie in homopolymer tracts
+# of hypervariable segment 2, 3107 is the 'N' placeholder in rCRS, and 16182
+# lies in the hypervariable segment 1 poly-C tract. Calls at these positions
+# get the FILTER value 'artifact_prone_site'.
+301
+302
+310
+316
+3107
+16182

@@ -1,0 +1,203 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/bioinfosourabh/mito-variant-calling/main/nextflow_schema.json",
+    "title": "mito-variant-calling pipeline parameters",
+    "description": "Mitochondrial variant and heteroplasmy calling with GATK Mutect2 mitochondria mode",
+    "type": "object",
+    "$defs": {
+        "input_output_options": {
+            "title": "Input/output options",
+            "type": "object",
+            "required": [
+                "input",
+                "outdir"
+            ],
+            "properties": {
+                "input": {
+                    "type": "string",
+                    "description": "Sample sheet CSV with columns sample, bam and optionally autosomal_coverage.",
+                    "format": "file-path",
+                    "pattern": "^\\S+\\.csv$"
+                },
+                "outdir": {
+                    "type": "string",
+                    "description": "Output directory.",
+                    "format": "directory-path"
+                },
+                "publish_dir_mode": {
+                    "type": "string",
+                    "description": "How result files are published.",
+                    "default": "copy",
+                    "enum": [
+                        "symlink",
+                        "rellink",
+                        "link",
+                        "copy",
+                        "copyNoFollow",
+                        "move"
+                    ]
+                }
+            }
+        },
+        "reference_options": {
+            "title": "Reference options",
+            "type": "object",
+            "properties": {
+                "fasta": {
+                    "type": "string",
+                    "description": "Genome FASTA the BAMs were aligned to (with .fai; and .dict for CRAM input).",
+                    "format": "file-path"
+                },
+                "mt_fasta": {
+                    "type": "string",
+                    "description": "FASTA with only the mitochondrial sequence; used instead of extracting --mt_contig from --fasta.",
+                    "format": "file-path"
+                },
+                "mt_contig": {
+                    "type": "string",
+                    "description": "Name of the mitochondrial contig (chrM for GRCh38/hg38, MT for GRCh37/b37).",
+                    "default": "chrM"
+                },
+                "shift": {
+                    "type": "integer",
+                    "description": "Rotation of the shifted reference in bases.",
+                    "default": 8000,
+                    "minimum": 1
+                },
+                "control_region_start": {
+                    "type": "integer",
+                    "description": "First base of the control region (rCRS: 16025).",
+                    "default": 16025,
+                    "minimum": 1
+                },
+                "control_region_end": {
+                    "type": "integer",
+                    "description": "Last base of the control region after the origin (rCRS: 575).",
+                    "default": 575,
+                    "minimum": 1
+                },
+                "artifact_positions": {
+                    "type": "string",
+                    "description": "File of mitochondrial positions to mask as artifact_prone_site.",
+                    "format": "file-path"
+                }
+            }
+        },
+        "calling_options": {
+            "title": "Calling and filtering options",
+            "type": "object",
+            "properties": {
+                "read_length": {
+                    "type": "integer",
+                    "description": "Read length used by CollectWgsMetrics.",
+                    "default": 151,
+                    "minimum": 1
+                },
+                "max_reads_per_alignment_start": {
+                    "type": "integer",
+                    "description": "Mutect2 --max-reads-per-alignment-start.",
+                    "default": 75,
+                    "minimum": 0
+                },
+                "max_alt_allele_count": {
+                    "type": "integer",
+                    "description": "FilterMutectCalls --max-alt-allele-count.",
+                    "default": 4,
+                    "minimum": 1
+                },
+                "min_allele_fraction": {
+                    "type": "number",
+                    "description": "FilterMutectCalls --min-allele-fraction: lowest heteroplasmy level reported as PASS.",
+                    "default": 0.01
+                },
+                "max_low_het_sites": {
+                    "type": "integer",
+                    "description": "MTLowHeteroplasmyFilterTool --max-allowed-low-hets.",
+                    "default": 3,
+                    "minimum": 0
+                },
+                "estimate_autosomal_coverage": {
+                    "type": "boolean",
+                    "description": "Estimate the median autosomal coverage with mosdepth when the sample sheet has none; enables the NuMT filter.",
+                    "default": false
+                }
+            }
+        },
+        "report_options": {
+            "title": "Haplogroups and report",
+            "type": "object",
+            "properties": {
+                "run_haplogrep": {
+                    "type": "boolean",
+                    "description": "Classify haplogroups with Haplogrep 3.",
+                    "default": true
+                },
+                "haplogrep_tree": {
+                    "type": "string",
+                    "description": "Haplogrep 3 tree ID.",
+                    "default": "phylotree-rcrs@17.2",
+                    "enum": [
+                        "phylotree-rcrs@17.2",
+                        "phylotree-rcrs@17.0",
+                        "phylotree-fu-rcrs@1.2",
+                        "phylotree-fu-rcrs@1.0",
+                        "phylotree-rsrs@17.0",
+                        "phylotree-rcrs@16.0",
+                        "phylotree-rcrs@15.0"
+                    ]
+                },
+                "haplogrep_trees": {
+                    "type": "string",
+                    "description": "Directory with pre-downloaded Haplogrep 3 trees (the 'trees' folder of a Haplogrep 3 installation), for offline use.",
+                    "format": "directory-path"
+                },
+                "homoplasmy_threshold": {
+                    "type": "number",
+                    "description": "Allele fraction at or above which a variant is called homoplasmic in the report.",
+                    "default": 0.95
+                },
+                "skip_multiqc": {
+                    "type": "boolean",
+                    "description": "Do not run MultiQC.",
+                    "default": false
+                }
+            }
+        },
+        "infrastructure_options": {
+            "title": "Infrastructure options",
+            "type": "object",
+            "properties": {
+                "awsqueue": {
+                    "type": "string",
+                    "description": "AWS Batch job queue (awsbatch profile)."
+                },
+                "awsregion": {
+                    "type": "string",
+                    "description": "AWS region (awsbatch profile).",
+                    "default": "eu-west-2"
+                },
+                "awscli": {
+                    "type": "string",
+                    "description": "Path to the AWS CLI on the Batch compute AMI (awsbatch profile)."
+                }
+            }
+        }
+    },
+    "allOf": [
+        {
+            "$ref": "#/$defs/input_output_options"
+        },
+        {
+            "$ref": "#/$defs/reference_options"
+        },
+        {
+            "$ref": "#/$defs/calling_options"
+        },
+        {
+            "$ref": "#/$defs/report_options"
+        },
+        {
+            "$ref": "#/$defs/infrastructure_options"
+        }
+    ]
+}

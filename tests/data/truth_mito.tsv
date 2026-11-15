@@ -1,0 +1,85 @@
+sample	variant	expected_af	source
+MT1	73A>G	1.0	haplogroup profile
+MT1	263A>G	1.0	haplogroup profile
+MT1	930G>A	1.0	haplogroup profile
+MT1	1438A>G	1.0	haplogroup profile
+MT1	1888G>A	1.0	haplogroup profile
+MT1	4216T>C	1.0	haplogroup profile
+MT1	4769A>G	1.0	haplogroup profile
+MT1	4917A>G	1.0	haplogroup profile
+MT1	5147G>A	1.0	haplogroup profile
+MT1	7028C>T	1.0	haplogroup profile
+MT1	8697G>A	1.0	haplogroup profile
+MT1	9254A>G	1.0	haplogroup profile
+MT1	10463T>C	1.0	haplogroup profile
+MT1	11251A>G	1.0	haplogroup profile
+MT1	11719G>A	1.0	haplogroup profile
+MT1	11812A>G	1.0	haplogroup profile
+MT1	13368G>A	1.0	haplogroup profile
+MT1	14233A>G	1.0	haplogroup profile
+MT1	14905G>A	1.0	haplogroup profile
+MT1	15326A>G	1.0	haplogroup profile
+MT1	15452C>A	1.0	haplogroup profile
+MT1	15607A>G	1.0	haplogroup profile
+MT1	16126T>C	1.0	haplogroup profile
+MT1	3243A>G	0.25	heteroplasmy
+MT1	3135A>T	~15/300	NuMT (not in reference)
+MT1	3206C>G	~15/300	NuMT (not in reference)
+MT1	3212C>G	~15/300	NuMT (not in reference)
+MT1	3273T>A	~15/300	NuMT (not in reference)
+MT1	3299T>G	~15/300	NuMT (not in reference)
+MT1	3329T>A	~15/300	NuMT (not in reference)
+MT1	3539C>A	~15/300	NuMT (not in reference)
+MT1	3554T>G	~15/300	NuMT (not in reference)
+MT1	3589C>T	~15/300	NuMT (not in reference)
+MT1	3699C>G	~15/300	NuMT (not in reference)
+MT1	3813A>T	~15/300	NuMT (not in reference)
+MT1	3865A>G	~15/300	NuMT (not in reference)
+MT1	4203A>C	~15/300	NuMT (not in reference)
+MT1	4261T>C	~15/300	NuMT (not in reference)
+MT1	4357T>G	~15/300	NuMT (not in reference)
+MT1	4370T>A	~15/300	NuMT (not in reference)
+MT1	4377T>G	~15/300	NuMT (not in reference)
+MT1	4731A>T	~15/300	NuMT (not in reference)
+MT1	4785C>T	~15/300	NuMT (not in reference)
+MT1	4857C>G	~15/300	NuMT (not in reference)
+MT2	73A>G	1.0	haplogroup profile
+MT2	263A>G	1.0	haplogroup profile
+MT2	1438A>G	1.0	haplogroup profile
+MT2	2352T>C	1.0	haplogroup profile
+MT2	2483T>C	1.0	haplogroup profile
+MT2	4769A>G	1.0	haplogroup profile
+MT2	5580T>C	1.0	haplogroup profile
+MT2	7028C>T	1.0	haplogroup profile
+MT2	9377A>G	1.0	haplogroup profile
+MT2	9540T>C	1.0	haplogroup profile
+MT2	10398A>G	1.0	haplogroup profile
+MT2	10819A>G	1.0	haplogroup profile
+MT2	11719G>A	1.0	haplogroup profile
+MT2	12705C>T	1.0	haplogroup profile
+MT2	14212T>C	1.0	haplogroup profile
+MT2	14905G>A	1.0	haplogroup profile
+MT2	15301G>A	1.0	haplogroup profile
+MT2	15326A>G	1.0	haplogroup profile
+MT2	16320C>T	1.0	haplogroup profile
+MT2	8344A>G	0.4	heteroplasmy
+MT2	3135A>T	~15/300	NuMT (not in reference)
+MT2	3206C>G	~15/300	NuMT (not in reference)
+MT2	3212C>G	~15/300	NuMT (not in reference)
+MT2	3273T>A	~15/300	NuMT (not in reference)
+MT2	3299T>G	~15/300	NuMT (not in reference)
+MT2	3329T>A	~15/300	NuMT (not in reference)
+MT2	3539C>A	~15/300	NuMT (not in reference)
+MT2	3554T>G	~15/300	NuMT (not in reference)
+MT2	3589C>T	~15/300	NuMT (not in reference)
+MT2	3699C>G	~15/300	NuMT (not in reference)
+MT2	3813A>T	~15/300	NuMT (not in reference)
+MT2	3865A>G	~15/300	NuMT (not in reference)
+MT2	4203A>C	~15/300	NuMT (not in reference)
+MT2	4261T>C	~15/300	NuMT (not in reference)
+MT2	4357T>G	~15/300	NuMT (not in reference)
+MT2	4370T>A	~15/300	NuMT (not in reference)
+MT2	4377T>G	~15/300	NuMT (not in reference)
+MT2	4731A>T	~15/300	NuMT (not in reference)
+MT2	4785C>T	~15/300	NuMT (not in reference)
+MT2	4857C>G	~15/300	NuMT (not in reference)

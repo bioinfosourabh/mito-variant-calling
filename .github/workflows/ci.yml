@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    name: pytest (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install pytest
+      - run: python -m pytest -v tests
+
+  nextflow:
+    name: nextflow lint + stub run
+    runs-on: ubuntu-latest
+    env:
+      NXF_VER: "25.10.4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: nf-core/setup-nextflow@v2
+        with:
+          version: ${{ env.NXF_VER }}
+      - run: nextflow lint .
+      - name: Stub run
+        run: nextflow run . -profile test -stub-run --outdir results
+      - name: Check outputs
+        run: |
+          # The reference helper runs for real in stub mode.
+          grep -qx 'chrM:576-16024' results/reference/mt_ref/standard.intervals
+          grep -qx 'chrM:8025-9144' results/reference/mt_ref/shifted.intervals
+          test -s results/report/mito_summary.tsv || test -f results/report/mito_summary.tsv
+          test -f results/multiqc/multiqc_report.html
